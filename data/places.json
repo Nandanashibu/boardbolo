@@ -1,0 +1,22 @@
+[
+  {"id":"kollam","ml":"കൊല്ലം","en":"Kollam","hi":"कोल्लम","bn":"কোল্লাম","ta":"கொல்லம்","te":"కొల్లం","kn":"ಕೊಲ್ಲಂ","aliases":["Quilon","KLM","Kollam KSRTC"]},
+  {"id":"ernakulam","ml":"എറണാകുളം","en":"Ernakulam","hi":"एर्नाकुलम","bn":"এর্নাকুলাম","ta":"எர்ணாகுளம்","te":"ఎర్నాకుళం","kn":"ಎರ್ನಾಕುಲಂ","aliases":["EKM","Kochi","Cochin","Ernakulam town","Ernakulam Jn","कोच्चि","Earnakulam","Arnakulam","Ernakulum"]},
+  {"id":"alappuzha","ml":"ആലപ്പുഴ","en":"Alappuzha","hi":"अलप्पुझा","bn":"আলাপ্পুঝা","ta":"ஆலப்புழா","te":"అలప్పుళ","kn":"ಆಲಪ್ಪುಳ","aliases":["Alleppey","ALP","Alapuzha","Alappuzha town","अलेप्पी"]},
+  {"id":"thiruvananthapuram","ml":"തിരുവനന്തപുരം","en":"Thiruvananthapuram","hi":"तिरुवनंतपुरम","bn":"তিরুবনন্তপুরম","ta":"திருவனந்தபுரம்","te":"తిరువనంతపురం","kn":"ತಿರುವನಂತಪುರಂ","aliases":["Trivandrum","TVM","Thampanoor","त्रिवेंद्रम","Tiruvananthapuram"]},
+  {"id":"kottarakkara","ml":"കൊട്ടാരക്കര","en":"Kottarakkara","hi":"कोट्टारक्करा","bn":"কোট্টারাক্কারা","ta":"கொட்டாரக்கரா","te":"కొట్టారక్కర","kn":"ಕೊಟ್ಟಾರಕ್ಕರ","aliases":["Kottarakara","KTR","Kottarkara"]},
+  {"id":"punalur","ml":"പുനലൂർ","en":"Punalur","hi":"पुनलूर","bn":"পুনালুর","ta":"புனலூர்","te":"పునలూర్","kn":"ಪುನಲೂರ್","aliases":["PNR","Punaloor"]},
+  {"id":"karunagappally","ml":"കരുനാഗപ്പള്ളി","en":"Karunagappally","hi":"करुनागप्पल्ली","bn":"করুনাগাপ্পল্লি","ta":"கருநாகப்பள்ளி","te":"కరునాగపల్లి","kn":"ಕರುನಾಗಪ್ಪಳ್ಳಿ","aliases":["Karunagapally","Karunagappalli","KNPY"]},
+  {"id":"kayamkulam","ml":"കായംകുളം","en":"Kayamkulam","hi":"कायमकुलम","bn":"কায়ামকুলাম","ta":"காயங்குளம்","te":"కాయంకుళం","kn":"ಕಾಯಂಕುಳಂ","aliases":["KYM","Kayankulam"]},
+  {"id":"cherthala","ml":"ചേർത്തല","en":"Cherthala","hi":"चेरथला","bn":"চেরথালা","ta":"சேர்த்தலா","te":"చేర్తల","kn":"ಚೇರ್ತಲ","aliases":["Shertallai","Sherthala"]},
+  {"id":"haripad","ml":"ഹരിപ്പാട്","en":"Haripad","hi":"हरिपाद","bn":"হরিপাদ","ta":"ஹரிப்பாடு","te":"హరిపాడ్","kn":"ಹರಿಪ್ಪಾಡ್","aliases":["Harippad"]},
+  {"id":"chathannoor","ml":"ചാത്തന്നൂർ","en":"Chathannoor","hi":"चातन्नूर","bn":"চাথান্নুর","ta":"சாத்தனூர்","te":"చాత్తన్నూర్","kn":"ಚಾತ್ತನ್ನೂರ್","aliases":["Chathanoor","Chathannur"]},
+  {"id":"paripally","ml":"പാരിപ്പള്ളി","en":"Paripally","hi":"पारिप्पल्ली","bn":"পারিপ্পল্লি","ta":"பாரிப்பள்ளி","te":"పారిప్పల్లి","kn":"ಪಾರಿಪ್ಪಳ್ಳಿ","aliases":["Parippally","Parippalli"]},
+  {"id":"attingal","ml":"ആറ്റിങ്ങൽ","en":"Attingal","hi":"आट्टिंगल","bn":"আট্টিঙ্গল","ta":"ஆற்றிங்கல்","te":"ఆట్టింగల్","kn":"ಆಟ್ಟಿಂಗಲ್","aliases":["Atingal"]},
+  {"id":"kundara","ml":"കുണ്ടറ","en":"Kundara","hi":"कुंडरा","bn":"কুন্দারা","ta":"குண்டறா","te":"కుండర","kn":"ಕುಂಡರ","aliases":["Kundra"]},
+  {"id":"chavara","ml":"ചവറ","en":"Chavara","hi":"चवरा","bn":"চাভারা","ta":"சவறா","te":"చవర","kn":"ಚವರ","aliases":["Chavra"]},
+  {"id":"varkala","ml":"വർക്കല","en":"Varkala","hi":"वर्कला","bn":"ভার্কালা","ta":"வர்க்கலா","te":"వర్కల","kn":"ವರ್ಕಲ","aliases":["Varkala Kshetram","വർക്കലക്ഷേത്രം"]},
+  {"id":"kumily","ml":"കുമളി","en":"Kumily","hi":"कुमली","bn":"কুমিলি","ta":"குமுளி","te":"కుమిలి","kn":"ಕುಮಿಳಿ","aliases":["Kumali","Kumuli"]},
+  {"id":"munnar","ml":"മൂന്നാർ","en":"Munnar","hi":"मुन्नार","bn":"মুন্নার","ta":"மூணார்","te":"మున్నార్","kn":"ಮುನ್ನಾರ್","aliases":["Moonnar"]},
+  {"id":"thekkady","ml":"തേക്കടി","en":"Thekkady","hi":"तेक्कडी","bn":"থেক্কাডি","ta":"தேக்கடி","te":"తేక్కడి","kn":"ತೇಕ್ಕಡಿ","aliases":["Thekkadi","Thekady"]},
+  {"id":"mattancherry","ml":"മട്ടാഞ്ചേരി","en":"Mattancherry","hi":"मट्टांचेरी","bn":"মাট্টানচেরি","ta":"மட்டாஞ்சேரி","te":"మట్టాంచేరి","kn":"ಮಟ್ಟಾಂಚೇರಿ","aliases":["Mattanchery","Mattancheri"]}
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "real-varkala",
+    "label": "Varkala (real)",
+    "image": "samples/varkala-bus.webp",
+    "route": "",
+    "effect": "photo",
+    "reading": {
+      "board_text": "വെളമാനൂർ വട്ടക്കുഴിക്കൽ കല്ലുവാതുക്കൽ പാരിപ്പള്ളി ചാവർകോട് | വർക്കല പാളയംകുന്ന് അയിരൂർ നടയറ പുന്നമൂട് വർക്കലക്ഷേത്രം",
+      "destination_text": "വർക്കല",
+      "other_places": [
+        "വെളമാനൂർ",
+        "പാരിപ്പള്ളി",
+        "ചാവർകോട്",
+        "പാളയംകുന്ന്",
+        "അയിരൂർ"
+      ],
+      "route_number": "KL 02 AB 2401",
+      "confidence": 90,
+      "text_confidence": 90,
+      "problems": []
+    }
+  },
+  {
+    "id": "real-kumily",
+    "label": "Kumily (real)",
+    "image": "samples/kumily-bus.webp",
+    "route": "",
+    "effect": "photo",
+    "reading": {
+      "board_text": "കുമളി KUMILY குமளி പൂപ്പാറ നെടുങ്കണ്ടം THEKKADI MUNNAR",
+      "destination_text": "കുമളി KUMILY",
+      "other_places": [
+        "THEKKADI",
+        "MUNNAR",
+        "പൂപ്പാറ",
+        "നെടുങ്കണ്ടം"
+      ],
+      "route_number": "KL 06 E 6762",
+      "confidence": 95,
+      "text_confidence": 93,
+      "problems": []
+    }
+  },
+  {
+    "id": "real-sithara",
+    "label": "Mattancherry (real)",
+    "image": "samples/sithara-bus.webp",
+    "route": "",
+    "effect": "photo",
+    "reading": {
+      "board_text": "SITHARA | തേവര ഷോപ്പുംപടി എറണാകുളം | മട്ടാഞ്ചേരി",
+      "destination_text": "മട്ടാഞ്ചേരി",
+      "other_places": [
+        "തേവര",
+        "എറണാകുളം"
+      ],
+      "route_number": "KL 39 D 6822",
+      "confidence": 72,
+      "text_confidence": 70,
+      "problems": []
+    }
+  },
+  {
+    "id": "ekm",
+    "label": "Ernakulam",
+    "ml": "എറണാകുളം",
+    "en": "ERNAKULAM",
+    "route": "KLM-EKM",
+    "effect": "none",
+    "reading": {
+      "board_text": "എറണാകുളം ERNAKULAM",
+      "destination_text": "ERNAKULAM",
+      "other_places": [],
+      "route_number": "KLM-EKM",
+      "confidence": 94,
+      "problems": []
+    }
+  },
+  {
+    "id": "alp",
+    "label": "Alappuzha",
+    "ml": "ആലപ്പുഴ",
+    "en": "ALAPPUZHA",
+    "route": "KLM-ALP",
+    "effect": "none",
+    "reading": {
+      "board_text": "ആലപ്പുഴ ALAPPUZHA",
+      "destination_text": "ALAPPUZHA",
+      "other_places": [],
+      "route_number": "KLM-ALP",
+      "confidence": 93,
+      "problems": []
+    }
+  },
+  {
+    "id": "tvm",
+    "label": "Thiruvananthapuram",
+    "ml": "തിരുവനന്തപുരം",
+    "en": "THIRUVANANTHAPURAM",
+    "route": "KLM-TVM",
+    "effect": "none",
+    "reading": {
+      "board_text": "തിരുവനന്തപുരം THIRUVANANTHAPURAM",
+      "destination_text": "THIRUVANANTHAPURAM",
+      "other_places": [],
+      "route_number": "KLM-TVM",
+      "confidence": 91,
+      "problems": []
+    }
+  },
+  {
+    "id": "pnr",
+    "label": "Punalur",
+    "ml": "പുനലൂർ",
+    "en": "PUNALUR",
+    "route": "KLM-PNR",
+    "effect": "none",
+    "reading": {
+      "board_text": "പുനലൂർ PUNALUR",
+      "destination_text": "PUNALUR",
+      "other_places": [],
+      "route_number": "KLM-PNR",
+      "confidence": 92,
+      "problems": []
+    }
+  },
+  {
+    "id": "blur",
+    "label": "Blurry board",
+    "ml": "എറണാകുളം",
+    "en": "ERNAKULAM",
+    "route": "KLM-EKM",
+    "effect": "blur",
+    "reading": {
+      "board_text": "",
+      "destination_text": "",
+      "other_places": [],
+      "route_number": "",
+      "confidence": 30,
+      "problems": [
+        "blurry"
+      ]
+    }
+  },
+  {
+    "id": "dark",
+    "label": "Dark board",
+    "ml": "ആലപ്പുഴ",
+    "en": "ALAPPUZHA",
+    "route": "KLM-ALP",
+    "effect": "dark",
+    "reading": {
+      "board_text": "ആല...",
+      "destination_text": "",
+      "other_places": [],
+      "route_number": "",
+      "confidence": 45,
+      "problems": [
+        "too_dark"
+      ]
+    }
+  }
+]

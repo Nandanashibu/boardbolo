@@ -1,0 +1,13 @@
+services:
+  board-bolo:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Empty by default, so the app starts with no .env file (demo mode).
+      # Put real values in a .env file next to this one to turn on live features.
+      - WISPR_API_KEY=${WISPR_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.8-flash}
+      - PORT=3000
+    restart: unless-stopped

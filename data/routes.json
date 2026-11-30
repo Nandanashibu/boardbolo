@@ -1,0 +1,8 @@
+[
+  { "id": "KLM-EKM", "board": "എറണാകുളം / ERNAKULAM", "from": "kollam", "to": "ernakulam", "stops": ["karunagappally", "kayamkulam", "alappuzha", "cherthala"], "source": "sample" },
+  { "id": "KLM-ALP", "board": "ആലപ്പുഴ / ALAPPUZHA", "from": "kollam", "to": "alappuzha", "stops": ["karunagappally", "kayamkulam", "haripad"], "source": "sample" },
+  { "id": "KLM-TVM", "board": "തിരുവനന്തപുരം / THIRUVANANTHAPURAM", "from": "kollam", "to": "thiruvananthapuram", "stops": ["chathannoor", "paripally", "attingal"], "source": "sample" },
+  { "id": "KLM-KTR", "board": "കൊട്ടാരക്കര / KOTTARAKKARA", "from": "kollam", "to": "kottarakkara", "stops": ["kundara"], "source": "sample" },
+  { "id": "KLM-PNR", "board": "പുനലൂർ / PUNALUR", "from": "kollam", "to": "punalur", "stops": ["kundara", "kottarakkara"], "source": "sample" },
+  { "id": "KLM-KGY", "board": "കരുനാഗപ്പള്ളി / KARUNAGAPPALLY", "from": "kollam", "to": "karunagappally", "stops": ["chavara"], "source": "sample" }
+]

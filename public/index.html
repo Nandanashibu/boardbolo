@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Board Bolo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@500;700&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Sans+Telugu:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="banner" class="banner hidden" role="status"></div>
+
+  <!-- PAGE 1: language selection -->
+  <main id="view-lang" class="view view-lang">
+    <header class="lang-head">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 10h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/></svg>
+      </div>
+      <h1>Board Bolo</h1>
+      <p class="lang-sub">Choose your language</p>
+      <p class="lang-sub-multi">अपनी भाषा चुनिए · ഭാഷ തിരഞ്ഞെടുക്കൂ · மொழியைத் தேர்ந்தெடுங்கள் · భాషను ఎంచుకోండి · ಭಾಷೆಯನ್ನು ಆರಿಸಿ</p>
+    </header>
+
+    <div id="lang-list" class="lang-list" role="list"></div>
+
+    <div class="lang-speak">
+      <button class="mic mic-sm" data-mic="language" aria-label="Speak your language">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <span>or just speak · या बोलिए</span>
+    </div>
+  </main>
+
+  <!-- PAGE 2: camera + mic -->
+  <main id="view-main" class="view view-main hidden">
+    <header class="topbar">
+      <button id="btn-dest" class="chip chip-dest" aria-label="Destination">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span id="dest-name"></span>
+      </button>
+      <button id="btn-lang" class="chip" aria-label="Change language">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span id="lang-name"></span>
+      </button>
+    </header>
+
+    <section id="camera" class="viewfinder" aria-label="Camera">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="sample-canvas" class="hidden"></canvas>
+      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div id="vf-hint" class="vf-hint"></div>
+      <div id="mybus-badge" class="vf-badge hidden">MY BUS</div>
+      <div id="vf-busy" class="vf-busy hidden"><div class="scan"></div><span id="vf-busy-text"></span></div>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-top">
+        <span id="result-label" class="result-label"></span>
+        <span id="result-verdict" class="verdict"></span>
+      </div>
+      <div id="result-spoken" class="result-spoken"></div>
+      <div id="result-original" class="result-original"></div>
+      <div class="result-meta">
+        <div class="meter"><div id="result-bar"></div></div>
+        <span id="result-meta"></span>
+      </div>
+    </section>
+    <p id="main-prompt" class="prompt" aria-live="polite"></p>
+
+    <nav class="dock">
+      <button class="mic dock-btn" data-mic="question" aria-label="Ask by voice">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+      <button id="btn-shutter" class="shutter" aria-label="Read the board">
+        <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </button>
+      <button id="btn-repeat" class="dock-btn" aria-label="Repeat">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </nav>
+
+    <div class="tools">
+      <button id="btn-samples" class="tool" aria-label="Sample boards">🖼️<span>Samples</span></button>
+      <button id="btn-mybus" class="tool" aria-label="My Bus mode">🚌<span>My Bus</span></button>
+      <button id="btn-conductor" class="tool" aria-label="Ask the conductor">🧑‍✈️<span>Conductor</span></button>
+    </div>
+
+    <div id="samples" class="samples hidden"></div>
+    <p class="note">Sample route data · Kollam · not live</p>
+  </main>
+
+  <!-- Destination picker (fallback when speech is not available) -->
+  <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-card">
+      <div class="sheet-head"><span id="sheet-title"></span><button id="sheet-close" class="x" aria-label="Close">✕</button></div>
+      <div id="place-list" class="place-list"></div>
+      <button id="dest-clear" class="link">✕ Clear destination</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

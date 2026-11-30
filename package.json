@@ -1,0 +1,17 @@
+{
+  "name": "board-bolo",
+  "version": "0.1.0",
+  "description": "Voice-first bus board reader for people who cannot read the local script. Point the camera, ask in your language, hear the answer.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/check-bus.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
