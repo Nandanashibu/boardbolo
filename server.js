@@ -86,6 +86,8 @@ app.post('/api/read-board', async (req, res, next) => {
 app.post('/api/check-bus', (req, res) => {
   const { reading, destination_id, lang = 'en' } = req.body || {};
   const result = checkBus(reading, destination_id, lang);
+  // English version for devices with no voice in the user's language.
+  result.say_en = lang === 'en' ? result.say : checkBus(reading, destination_id, 'en').say;
   console.log(`[check-bus] dest=${destination_id} board=${result.board_place} conf=${result.confidence} -> ${result.verdict}`);
   res.json(result);
 });

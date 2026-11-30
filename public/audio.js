@@ -108,20 +108,21 @@
     });
   }
 
-  async function speak(text, bcp47 = 'en-IN') {
+  // Speak in the user's language. If this device has no voice for it and the server voice
+  // is unavailable, say the English version instead of staying silent.
+  async function speak(text, bcp47 = 'en-IN', englishText = null) {
     if (!text) return;
     stopSpeaking();
-    const voice = 'speechSynthesis' in window ? voiceFor(bcp47) : null;
-    if (voice || !serverTts) {
-      if ('speechSynthesis' in window) return speakBrowser(text, bcp47, voice);
-      return;
+    const hasTts = 'speechSynthesis' in window;
+    const voice = hasTts ? voiceFor(bcp47) : null;
+    if (voice) return speakBrowser(text, bcp47, voice);
+    if (serverTts) {
+      try { return await speakServer(text); } catch { serverTts = false; } // quota used up or down
     }
-    try {
-      await speakServer(text);
-    } catch {
-      serverTts = false; // quota used up or service down: stop asking, use the phone's voice
-      if ('speechSynthesis' in window) await speakBrowser(text, bcp47, null);
-    }
+    if (window.BBAudio.onNoVoice) window.BBAudio.onNoVoice(bcp47);
+    const en = hasTts ? voiceFor('en-IN') || voiceFor('en-US') : null;
+    if (englishText && en) return speakBrowser(englishText, en.lang, en);
+    if (hasTts) return speakBrowser(text, bcp47, null); // let the system try its default
   }
 
   function stopSpeaking() {
@@ -164,5 +165,6 @@
     startRecording, stopRecording, isRecording, speak, stopSpeaking, sounds, vibrate, unlock, voiceFor,
     setServerTts: (v) => { serverTts = v; },
     onAutoStop: null,
+    onNoVoice: null,
   };
 })();

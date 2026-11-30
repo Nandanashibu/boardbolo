@@ -34,12 +34,27 @@
   };
   const unlock = () => { if (!S.unlocked) { A.unlock(); S.unlocked = true; } };
 
-  async function say(key, vars, lang = L()) { return sayText(t(key, lang, vars), lang); }
-  async function sayText(text, lang = L()) {
-    S.last = { text, lang };
-    $('main-prompt').textContent = text;
-    await A.speak(text, tts(lang));
+  // A place name in any script -> its English name (for the English fallback voice).
+  function toEnglish(v) {
+    const p = S.places.find((x) => [x.en, x.ml, x.hi, x.ta, x.te, x.kn, x.bn].includes(v));
+    return p ? p.en : v;
   }
+  async function say(key, vars, lang = L()) {
+    const en = {};
+    for (const [k, v] of Object.entries(vars || {})) en[k] = toEnglish(v);
+    return sayText(t(key, lang, vars), lang, t(key, 'en', en));
+  }
+  async function sayText(text, lang = L(), englishText = null) {
+    S.last = { text, lang, englishText };
+    $('main-prompt').textContent = text;
+    await A.speak(text, tts(lang), englishText);
+  }
+  A.onNoVoice = (bcp47) => {
+    const name = (Object.values(LANGS).find((l) => l.tts === bcp47) || {}).english || bcp47;
+    const b = $('banner');
+    b.textContent = `No ${name} voice on this device: answers are spoken in English and shown on screen. On Android, install Google Text-to-speech.`;
+    b.classList.remove('hidden');
+  };
 
   async function api(path, body) {
     const res = await fetch(path, {
@@ -218,7 +233,9 @@
     const sound = { YES: 'yes', NO: 'no', READ: 'done' }[r.verdict] || 'retry';
     A.sounds[sound]();
     (A.vibrate[r.verdict] || (() => {}))();
-    await sayText(text);
+    const en = S.myBus && r.verdict === 'YES' ? t('mybus_yes', 'en', { dest: toEnglish(placeName(S.dest)) })
+      : S.myBus && r.verdict === 'NO' ? t('mybus_not', 'en') : r.say_en;
+    await sayText(text, L(), en);
   }
 
   // ---------- Microphone (tap to start/stop, or hold to talk) ----------
@@ -379,7 +396,7 @@
   $('btn-conductor').onclick = () => { unlock(); if (!S.busy) conductorFlow(); };
 
   // ---------- Other controls ----------
-  async function repeatLast() { if (S.last) await A.speak(S.last.text, tts(S.last.lang)); }
+  async function repeatLast() { if (S.last) await A.speak(S.last.text, tts(S.last.lang), S.last.englishText); }
   $('btn-repeat').onclick = () => { unlock(); repeatLast(); };
   $('btn-lang').onclick = openLanguagePage;
   $('btn-samples').onclick = () => {
@@ -456,6 +473,28 @@
     $('camera').scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (!S.busy) readBoard();
   }
+  // Upload a photo from the gallery: shown in the viewfinder and read like a camera frame.
+  $('btn-upload').onclick = () => { unlock(); $('file-input').click(); };
+  $('file-input').onchange = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    try {
+      await drawSample($('sample-canvas'), { image: url });
+    } catch {
+      return say('no_camera');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    S.showingSample = 'upload';
+    $('sample-canvas').classList.add('photo');
+    $('sample-canvas').classList.remove('hidden');
+    $('video').classList.add('hidden');
+    $('camera').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!S.busy) readBoard();
+  };
+
   function useLiveCamera() {
     S.showingSample = null;
     $('sample-canvas').classList.add('hidden');
