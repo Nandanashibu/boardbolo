@@ -52,7 +52,7 @@
   A.onNoVoice = (bcp47) => {
     const name = (Object.values(LANGS).find((l) => l.tts === bcp47) || {}).english || bcp47;
     const b = $('banner');
-    b.textContent = `No ${name} voice on this device: answers are spoken in English and shown on screen. On Android, install Google Text-to-speech.`;
+    b.textContent = `${name} voice is not available right now: this answer was spoken in English and is shown on screen in ${name}. On Android, install Google Text-to-speech.`;
     b.classList.remove('hidden');
   };
 

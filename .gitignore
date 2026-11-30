@@ -5,3 +5,4 @@ node_modules/
 datasets/
 .claude/
 .preview/
+.tts-cache/

@@ -72,6 +72,7 @@
 
   // ---------- Speaking ----------
   let serverTts = false;
+  let serverTtsPauseUntil = 0; // after a failure, wait a little before asking the server again
   let currentAudio = null;
 
   function voiceFor(bcp47) {
@@ -116,8 +117,9 @@
     const hasTts = 'speechSynthesis' in window;
     const voice = hasTts ? voiceFor(bcp47) : null;
     if (voice) return speakBrowser(text, bcp47, voice);
-    if (serverTts) {
-      try { return await speakServer(text); } catch { serverTts = false; } // quota used up or down
+    if (serverTts && Date.now() > serverTtsPauseUntil) {
+      // The server tries several voice models in the user's language before giving up.
+      try { return await speakServer(text); } catch { serverTtsPauseUntil = Date.now() + 2 * 60 * 1000; }
     }
     if (window.BBAudio.onNoVoice) window.BBAudio.onNoVoice(bcp47);
     const en = hasTts ? voiceFor('en-IN') || voiceFor('en-US') : null;
